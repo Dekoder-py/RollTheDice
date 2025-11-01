@@ -8,12 +8,26 @@
 import SwiftUI
 
 struct ContentView: View {
+    @State var currentImage: String = "dice1"
+    
+    private func roll() {
+        let number = Int.random(in: 1...6)
+        currentImage = "dice\(number)"
+    }
+    
     var body: some View {
         VStack {
-            Image(systemName: "globe")
-                .imageScale(.large)
-                .foregroundStyle(.tint)
-            Text("Hello, world!")
+            Image(currentImage)
+                .resizable()
+                .aspectRatio(contentMode: .fit)
+                .frame(width: 120, height: 120)
+                .border(Color.black, width: 4)
+
+            Button(action: roll) {
+                Text("Roll!")
+                    .font(Font.largeTitle.bold())
+                    .tint(Color.gray)
+            }
         }
         .padding()
     }
